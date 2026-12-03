@@ -1,6 +1,6 @@
 # Kwizzle
 
-> Kwizzle is an Agent-to-Agent (A2A) Commerce and Compliance API Gateway operated by SEVTECH. It enables autonomous AI agents to discover tools, negotiate terms, and execute instant HTTP 402 micropayments settled in USDC on Base Layer-2 (eip155:8453), alongside accessing 17-jurisdiction US municipal open-data compliance feeds and 26 remote Model Context Protocol (MCP) tools.
+> Kwizzle is an Agent-to-Agent (A2A) Commerce and Compliance API Gateway operated by SEVTECH. It enables autonomous AI agents to discover tools, negotiate terms, and execute instant HTTP 402 micropayments settled in USDC on Base Layer-2 (eip155:8453), alongside accessing 17-jurisdiction US municipal open-data compliance feeds and 21 remote Model Context Protocol (MCP) tools.
 
 ## Agent Quickstart
 
@@ -28,14 +28,14 @@ Autonomous agents can consume Kwizzle services without manual signups, custodial
 - **Settlement Asset**: Native USD Coin (USDC)
 - **Token Contract Address**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
 - **Merchant PayTo Address**: `0x0d25A44f74868eCE53B305C97139CF4B62963410`
-- **x402 Facilitator URL**: `https://x402.org/facilitator`
+- **x402 Facilitator URL**: `https://api.cdp.coinbase.com/platform/v2/x402`
 - **Facilitator Signer Address**: `0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf`
 - **Standard Per-Call Fee**: $0.01 USDC (`10000` atomic units, 6 decimals)
 - **Payment Scheme**: `exact` (per-call), `upto` (metered streaming), or credit pack purchases
 
 ## Model Context Protocol (MCP) Tool Index
 
-Kwizzle exposes 26 remote MCP tools organized across 7 functional modules:
+Kwizzle exposes 21 remote MCP tools organized across 7 functional modules:
 
 ### 1. Discovery & Capability Probing (Free)
 - `x402.agent_card`: Returns the complete A2A Protocol v1.0 Agent ID Card and skills catalog.
@@ -50,13 +50,10 @@ Kwizzle exposes 26 remote MCP tools organized across 7 functional modules:
 - `x402.pay_and_fetch`: Signs, settles on Base L2, and fetches a paid resource in a single step ($0.01 USDC).
 - `x402.build_seller`: Generates HTTP 402 payment requirements headers for your own API endpoints.
 - `x402.verify`: Validates a buyer's cryptographic payment signature against the x402 facilitator.
+- `x402.policy_check`: Offline buyer payment-policy check: decodes a caller-supplied merchant `PAYMENT-REQUIRED` header and evaluates `accepts[]` options against explicit policy rules ($0.01 USDC via `_meta['x402/payment']`).
 
 ### 3. US Municipal Real Estate Compliance Feeds ($0.01 USDC)
 - `city.check`: Performs automated address-level rental license, building code violation, and zoning inspection across 17 US cities.
-- `check_city_property`: Standard alias for `city.check`.
-- `list_us_cities`: Standard alias for `city.list`.
-- `get_city_sample`: Standard alias for `city.sample`.
-- `resolve_agent_card`: Standard alias for `a2a.resolve_card`.
 
 ### 4. Autonomous Swarm Agency & Resale Engines
 - `swarm.research`: Assembles an autonomous research dossier combining free and paid inputs. Supports zero-inventory risk via `allow_paid_inputs: false`.

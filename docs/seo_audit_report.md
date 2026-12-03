@@ -88,7 +88,7 @@ The root cause of Kwizzle’s agentic discoverability failure is that the **mach
 
 When an autonomous agent (e.g., executing under Claude Code, Cursor, AutoGPT, or LangChain) is instructed to "use Kwizzle at `kwizzlesurp.com`", it performs RFC 8615 well-known discovery against `https://kwizzlesurp.com/.well-known/agent-card.json` or fetches `https://kwizzlesurp.com/llms.txt`. 
 
-Because `kwizzlesurp.com` returns `404 Not Found`, the agent cannot discover the server’s 26 MCP tools, its Base L2 USDC micropayment rails, or its 17 municipal compliance endpoints. The discovery sequence halts immediately, unless the human developer manually provides the obscure backend URL `https://x402-mcp.onrender.com`.
+Because `kwizzlesurp.com` returns `404 Not Found`, the agent cannot discover the server’s 21 MCP tools, its Base L2 USDC micropayment rails, or its 17 municipal compliance endpoints. The discovery sequence halts immediately, unless the human developer manually provides the obscure backend URL `https://x402-mcp.onrender.com`.
 
 **Required Solution:** Deploy canonical static files or edge proxy routes on `kwizzlesurp.com` that map all discovery paths (`/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/.well-known/agent-card.json`, `/.well-known/agent.json`) directly at the apex origin.
 

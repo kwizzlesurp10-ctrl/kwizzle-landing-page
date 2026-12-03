@@ -160,7 +160,7 @@ def test_well_known_x402_is_valid_aggregated_json() -> None:
         assert entry.get("price") not in (None, "free")
     urls = {e["url"] for e in catalog}
     assert "https://alpha-sentinel-mcp.vercel.app/tools/fetch_price" in urls
-    assert "https://x402orcle.vercel.app/api/consult/oracle_ask" in urls
+    assert "https://oracle.kwizzlesurp.com/api/consult/oracle_ask" in urls
     assert "https://x402-crediting-swarm.vercel.app/api/swarm" in urls
     assert any("/us/mn/property-check" in u for u in urls)
 

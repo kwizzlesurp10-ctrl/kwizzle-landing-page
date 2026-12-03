@@ -71,7 +71,7 @@
               "assetSymbol": "USDC",
               "amount": "10000",
               "payTo": "0x0d25A44f74868eCE53B305C97139CF4B62963410",
-              "facilitator": "https://x402.org/facilitator",
+              "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
               "facilitatorSigner": "0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf",
               "catalog": "https://kwizzlesurp.com/.well-known/x402",
               "a2a": "https://kwizzlesurp.com/a2a"
@@ -176,7 +176,7 @@
         {
           "id": "us-city-property-check",
           "name": "US City Property Compliance Check",
-          "description": "Paid address-level open-data compliance report for one of 17 US jurisdictions (mn, sp, sea, nyc, chi, den, sf, lax, bos, phi, orl, nola, moco, gain, kc, atx, bna, sd). Input: city code and street address. Price: $0.01 USDC on eip155:8453 via x402 (HTTP 402 + PAYMENT-SIGNATURE). MCP tool: city.check.",
+          "description": "Paid address-level open-data compliance report for one of 17 US jurisdictions (mn, sea, nyc, chi, den, sf, lax, bos, phi, orl, nola, moco, gain, kc, atx, bna, sd). Input: city code and street address. Price: $0.01 USDC on eip155:8453 via x402 (HTTP 402 + PAYMENT-SIGNATURE). MCP tool: city.check.",
           "tags": [
             "property",
             "compliance",
@@ -215,7 +215,7 @@
               "url": "https://kwizzlesurp.com/us/{city_code}/property-check"
             },
             "catalog": "https://kwizzlesurp.com/.well-known/x402",
-            "facilitator": "https://x402.org/facilitator"
+            "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
           },
           "security": [
             {
@@ -264,7 +264,7 @@
               "url": "https://kwizzlesurp.com/base/tx-decision"
             },
             "catalog": "https://kwizzlesurp.com/.well-known/x402",
-            "facilitator": "https://x402.org/facilitator"
+            "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
           },
           "security": [
             {
@@ -312,7 +312,7 @@
               "url": "https://kwizzlesurp.com/base/finality-check"
             },
             "catalog": "https://kwizzlesurp.com/.well-known/x402",
-            "facilitator": "https://x402.org/facilitator"
+            "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
           },
           "security": [
             {

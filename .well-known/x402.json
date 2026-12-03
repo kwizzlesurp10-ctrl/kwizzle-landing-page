@@ -49,7 +49,7 @@
       "discovery_url": "https://x402orcle.vercel.app/.well-known/x402",
       "ok": true,
       "upstream_service": "x402orcle",
-      "base_url": "https://x402orcle.vercel.app",
+      "base_url": "https://oracle.kwizzlesurp.com",
       "paid_resource_count": 5
     },
     {
@@ -61,7 +61,7 @@
       "paid_resource_count": 1
     }
   ],
-  "generated_at": "2026-11-17T03:15:35Z",
+  "generated_at": "2026-12-03T08:29:53Z",
   "resources": [
     "https://alpha-sentinel-mcp.vercel.app/tools/aggregate_sentiment",
     "https://alpha-sentinel-mcp.vercel.app/tools/analyze_volatility",
@@ -100,11 +100,11 @@
     "https://x402-mcp.onrender.com/us/sd/property-check",
     "https://x402-mcp.onrender.com/us/sea/property-check",
     "https://x402-mcp.onrender.com/us/sf/property-check",
-    "https://x402orcle.vercel.app/api/consult/complete_oracle_task",
-    "https://x402orcle.vercel.app/api/consult/oracle_ask",
-    "https://x402orcle.vercel.app/api/consult/oracle_bazaar_rewrite",
-    "https://x402orcle.vercel.app/api/consult/oracle_diagnose_402",
-    "https://x402orcle.vercel.app/api/consult/oracle_review_mcp"
+    "https://oracle.kwizzlesurp.com/api/consult/complete_oracle_task",
+    "https://oracle.kwizzlesurp.com/api/consult/oracle_ask",
+    "https://oracle.kwizzlesurp.com/api/consult/oracle_bazaar_rewrite",
+    "https://oracle.kwizzlesurp.com/api/consult/oracle_diagnose_402",
+    "https://oracle.kwizzlesurp.com/api/consult/oracle_review_mcp"
   ],
   "resource_details": [
     {
@@ -328,7 +328,7 @@
       }
     },
     {
-      "name": "Base Network Pulse @ block 58471111",
+      "name": "Base Network Pulse @ block 65480950",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
@@ -575,7 +575,7 @@
     },
     {
       "name": "Oracle Task",
-      "url": "https://x402orcle.vercel.app/api/consult/complete_oracle_task",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/complete_oracle_task",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -583,7 +583,7 @@
       "price": "$10",
       "price_usd": 10,
       "atomic_amount": "10000000",
-      "description": "Outcome A2A task: typed diffs, operator handoff notes, and revenue/risk for a concrete x402 shipping goal.",
+      "description": "Execute a high-depth outcome planning task delivering typed diffs, security constraints, operator handoff checklists, and ship verification steps for an x402 production launch goal ($10.00 USDC on Base). Unpaid calls return 402 terms. Use for end-to-end delivery plans; use oracle_ask ($0.10) for shorter Q&A.",
       "params": {
         "goal": "List oracle_ask on CDP Bazaar after first mainnet settle",
         "constraints": "seller-only host, no EVM_PRIVATE_KEY"
@@ -597,7 +597,7 @@
     },
     {
       "name": "Oracle Ask",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_ask",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_ask",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -605,7 +605,7 @@
       "price": "$0.1",
       "price_usd": 0.1,
       "atomic_amount": "100000",
-      "description": "Paid x402/MCP/A2A/Bazaar consult. JSON wisdom envelope: verdict, wisdom, developer build notes, risk, citations, receipt.",
+      "description": "Ask a general architectural or ranking question about x402 micropayments, MCP monetization, A2A agent cards, or CDP Bazaar discovery ($0.10 USDC on Base). Unpaid calls return an HTTP 402 challenge envelope (`isError: true`); retry with `_meta['x402/payment']`. Use oracle_diagnose_402 instead to inspect a raw PAYMENT-REQUIRED header.",
       "params": {
         "question": "Why is my Bazaar listing unranked after 402s with no settlement?",
         "audience": "agent"
@@ -620,7 +620,7 @@
     },
     {
       "name": "Bazaar Rewrite",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_bazaar_rewrite",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_bazaar_rewrite",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -628,7 +628,7 @@
       "price": "$1.5",
       "price_usd": 1.5,
       "atomic_amount": "1500000",
-      "description": "Rewrite serviceName (\u226432), description (\u2264500), tags (\u22645) for buyer-query rank. Warns on first-index freeze.",
+      "description": "Generate SEO-optimized CDP Bazaar metadata (serviceName <=32 chars, description <=500 chars, <=5 tags) front-loaded with buyer search phrases and first-index freeze warnings ($1.50 USDC on Base). Unpaid calls return 402 terms. Use this before settling a new SKU; for broader launch diffs use complete_oracle_task.",
       "params": {
         "current_description": "API for data",
         "buyer_phrases": [
@@ -645,7 +645,7 @@
     },
     {
       "name": "Diagnose 402",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_diagnose_402",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_diagnose_402",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -653,7 +653,7 @@
       "price": "$0.5",
       "price_usd": 0.5,
       "atomic_amount": "500000",
-      "description": "Post-mortem a 402 handshake: PAYMENT-REQUIRED shape, bazaar extension, network, asset, resource.url.",
+      "description": "Decode and audit an HTTP 402 PAYMENT-REQUIRED header (base64 or JSON) for accepts[], Base USDC terms, extensions.bazaar schema validity, and resource.url alignment ($0.50 USDC on Base). Unpaid calls return 402 terms. Use this instead of oracle_review_mcp when debugging a single 402 payload before facilitator settlement.",
       "params": {
         "challenge_b64_or_json": "eyJ4NDAyVmVyc2lvbiI6Mn0=",
         "resource_url": "https://example.com/paid"
@@ -667,7 +667,7 @@
     },
     {
       "name": "Review MCP",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_review_mcp",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_review_mcp",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -675,7 +675,7 @@
       "price": "$3",
       "price_usd": 3,
       "atomic_amount": "3000000",
-      "description": "Review an MCP paid-tool server for createPaymentWrapper, free health tool, discovery extension, burner isolation.",
+      "description": "Audit a paid MCP server architecture for x402 payment wrapping, declareDiscoveryExtension metadata, free health tooling, Streamable HTTP compliance, and seller-key isolation ($3.00 USDC on Base). Unpaid calls return 402 terms. Use oracle_bazaar_rewrite for listing copy or oracle_diagnose_402 for single header checks.",
       "params": {
         "mcp_url": "https://example.com/mcp",
         "notes": "streamable-http, two paid tools"
@@ -910,7 +910,7 @@
       }
     },
     {
-      "name": "Base Network Pulse @ block 58471111",
+      "name": "Base Network Pulse @ block 65480950",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
@@ -1157,7 +1157,7 @@
     },
     {
       "name": "Oracle Task",
-      "url": "https://x402orcle.vercel.app/api/consult/complete_oracle_task",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/complete_oracle_task",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -1165,7 +1165,7 @@
       "price": "$10",
       "price_usd": 10,
       "atomic_amount": "10000000",
-      "description": "Outcome A2A task: typed diffs, operator handoff notes, and revenue/risk for a concrete x402 shipping goal.",
+      "description": "Execute a high-depth outcome planning task delivering typed diffs, security constraints, operator handoff checklists, and ship verification steps for an x402 production launch goal ($10.00 USDC on Base). Unpaid calls return 402 terms. Use for end-to-end delivery plans; use oracle_ask ($0.10) for shorter Q&A.",
       "params": {
         "goal": "List oracle_ask on CDP Bazaar after first mainnet settle",
         "constraints": "seller-only host, no EVM_PRIVATE_KEY"
@@ -1179,7 +1179,7 @@
     },
     {
       "name": "Oracle Ask",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_ask",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_ask",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -1187,7 +1187,7 @@
       "price": "$0.1",
       "price_usd": 0.1,
       "atomic_amount": "100000",
-      "description": "Paid x402/MCP/A2A/Bazaar consult. JSON wisdom envelope: verdict, wisdom, developer build notes, risk, citations, receipt.",
+      "description": "Ask a general architectural or ranking question about x402 micropayments, MCP monetization, A2A agent cards, or CDP Bazaar discovery ($0.10 USDC on Base). Unpaid calls return an HTTP 402 challenge envelope (`isError: true`); retry with `_meta['x402/payment']`. Use oracle_diagnose_402 instead to inspect a raw PAYMENT-REQUIRED header.",
       "params": {
         "question": "Why is my Bazaar listing unranked after 402s with no settlement?",
         "audience": "agent"
@@ -1202,7 +1202,7 @@
     },
     {
       "name": "Bazaar Rewrite",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_bazaar_rewrite",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_bazaar_rewrite",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -1210,7 +1210,7 @@
       "price": "$1.5",
       "price_usd": 1.5,
       "atomic_amount": "1500000",
-      "description": "Rewrite serviceName (\u226432), description (\u2264500), tags (\u22645) for buyer-query rank. Warns on first-index freeze.",
+      "description": "Generate SEO-optimized CDP Bazaar metadata (serviceName <=32 chars, description <=500 chars, <=5 tags) front-loaded with buyer search phrases and first-index freeze warnings ($1.50 USDC on Base). Unpaid calls return 402 terms. Use this before settling a new SKU; for broader launch diffs use complete_oracle_task.",
       "params": {
         "current_description": "API for data",
         "buyer_phrases": [
@@ -1227,7 +1227,7 @@
     },
     {
       "name": "Diagnose 402",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_diagnose_402",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_diagnose_402",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -1235,7 +1235,7 @@
       "price": "$0.5",
       "price_usd": 0.5,
       "atomic_amount": "500000",
-      "description": "Post-mortem a 402 handshake: PAYMENT-REQUIRED shape, bazaar extension, network, asset, resource.url.",
+      "description": "Decode and audit an HTTP 402 PAYMENT-REQUIRED header (base64 or JSON) for accepts[], Base USDC terms, extensions.bazaar schema validity, and resource.url alignment ($0.50 USDC on Base). Unpaid calls return 402 terms. Use this instead of oracle_review_mcp when debugging a single 402 payload before facilitator settlement.",
       "params": {
         "challenge_b64_or_json": "eyJ4NDAyVmVyc2lvbiI6Mn0=",
         "resource_url": "https://example.com/paid"
@@ -1249,7 +1249,7 @@
     },
     {
       "name": "Review MCP",
-      "url": "https://x402orcle.vercel.app/api/consult/oracle_review_mcp",
+      "url": "https://oracle.kwizzlesurp.com/api/consult/oracle_review_mcp",
       "method": "POST",
       "network": "eip155:8453",
       "source_service": "x402orcle",
@@ -1257,7 +1257,7 @@
       "price": "$3",
       "price_usd": 3,
       "atomic_amount": "3000000",
-      "description": "Review an MCP paid-tool server for createPaymentWrapper, free health tool, discovery extension, burner isolation.",
+      "description": "Audit a paid MCP server architecture for x402 payment wrapping, declareDiscoveryExtension metadata, free health tooling, Streamable HTTP compliance, and seller-key isolation ($3.00 USDC on Base). Unpaid calls return 402 terms. Use oracle_bazaar_rewrite for listing copy or oracle_diagnose_402 for single header checks.",
       "params": {
         "mcp_url": "https://example.com/mcp",
         "notes": "streamable-http, two paid tools"

@@ -8,7 +8,7 @@
   "agent_card": "https://kwizzlesurp.com/.well-known/agent-card.json",
   "a2a_endpoint": "https://kwizzlesurp.com/a2a",
   "mcp_endpoint": "https://kwizzlesurp.com/mcp/mcp",
-  "facilitator": "https://x402.org/facilitator",
+  "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
   "facilitatorSigner": "0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf",
   "settlement": {
     "network": "eip155:8453",

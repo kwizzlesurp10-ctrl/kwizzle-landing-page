@@ -134,8 +134,8 @@ Published at `/llms.txt`, this standard provides a human- and LLM-readable summa
 Key components required in Kwizzle's `llms.txt`:
 1. **H1 Title & Elevator Pitch:** Clear 1-sentence summary of Kwizzle as an A2A commerce gateway.
 2. **Quickstart for Autonomous Agents:** Step-by-step instructions on discovering the agent card and executing tools.
-3. **Settlement Coordinates:** Network (`eip155:8453`), settlement token (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), payTo (`0x0d25A44f74868eCE53B305C97139CF4B62963410`), facilitator (`https://x402.org/facilitator`).
-4. **Core Capabilities Index:** Grouped catalog of the 26 MCP tools across x402 buyer/seller rails, US municipal compliance, network pulse, and swarm agency.
+3. **Settlement Coordinates:** Network (`eip155:8453`), settlement token (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), payTo (`0x0d25A44f74868eCE53B305C97139CF4B62963410`), facilitator (`https://api.cdp.coinbase.com/platform/v2/x402`).
+4. **Core Capabilities Index:** Grouped catalog of the 21 MCP tools across x402 buyer/seller rails, US municipal compliance, network pulse, and swarm agency.
 
 ### 2.4 Semantic Discovery via Schema.org JSON-LD
 
@@ -189,7 +189,7 @@ The Agent Card is a cryptographically verifiable JSON document detailing everyth
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
               "assetSymbol": "USDC",
               "payTo": "0x0d25A44f74868eCE53B305C97139CF4B62963410",
-              "facilitator": "https://x402.org/facilitator",
+              "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
               "facilitatorSigner": "0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf"
             }
           },
@@ -220,7 +220,7 @@ Lightweight crawlers and mobile agents fetch `/.well-known/agent.json` to obtain
   "agent_card": "https://kwizzlesurp.com/.well-known/agent-card.json",
   "a2a_endpoint": "https://kwizzlesurp.com/a2a",
   "mcp_endpoint": "https://kwizzlesurp.com/mcp/mcp",
-  "facilitator": "https://x402.org/facilitator",
+  "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
   "settlement": {
     "network": "eip155:8453",
     "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -252,7 +252,7 @@ The **x402 Micropayment Protocol** revitalizes the original RFC 2068 status code
 | **Settlement Asset** | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | Native USD Coin (USDC) on Base |
 | **Decimals** | 6 | Atomic unit: `10000` = $0.01 USDC |
 | **Merchant PayTo** | `0x0d25A44f74868eCE53B305C97139CF4B62963410` | Kwizzle settlement beneficiary (all paid routes) |
-| **Facilitator Gateway** | `https://x402.org/facilitator` | Gas sponsorship, relaying, signature verification |
+| **Facilitator Gateway** | `https://api.cdp.coinbase.com/platform/v2/x402` | Gas sponsorship, relaying, signature verification |
 | **Designated EVM Signer**| `0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf` | Cryptographic signer for facilitator receipts |
 
 ### 4.2 The 4-Step Inline Payment Negotiation
@@ -299,7 +299,7 @@ The **x402 Micropayment Protocol** revitalizes the original RFC 2068 status code
      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
      "assetSymbol": "USDC",
      "payTo": "0x0d25A44f74868eCE53B305C97139CF4B62963410",
-     "facilitator": "https://x402.org/facilitator",
+     "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
      "validUntil": 1793145600
    }
    ```
@@ -366,11 +366,11 @@ MCP standard tools return a `PaymentRequired` payload when invoked without valid
 }
 ```
 
-### 5.3 Categorized Catalog of 26 Production MCP Tools
+### 5.3 Categorized Catalog of 21 Production MCP Tools
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                         Kwizzle MCP Tool Matrix (26 Tools)                  │
+│                         Kwizzle MCP Tool Matrix (21 Tools)                  │
 ├─────────────────────┬─────────────────────┬──────────────┬──────────────────┤
 │ Category            │ Tool Name           │ Access Cost  │ Functionality    │
 ├─────────────────────┼─────────────────────┼──────────────┼──────────────────┤
@@ -382,15 +382,12 @@ MCP standard tools return a `PaymentRequired` payload when invoked without valid
 │                     │ city.list           │ Free         │ 17 city catalog  │
 │                     │ city.sample         │ Free         │ Benchmark report │
 ├─────────────────────┼─────────────────────┼──────────────┼──────────────────┤
-│ x402 Seller Rails   │ x402.build_seller   │ Free         │ Generate terms   │
+│ x402 Seller & Policy│ x402.build_seller   │ Free         │ Generate terms   │
 │                     │ x402.verify         │ Free         │ Verify signature │
+│                     │ x402.policy_check   │ $0.01 USDC   │ Check 402 policy │
 │                     │ x402.pay_and_fetch  │ $0.01 USDC   │ 1-step pay+fetch │
 ├─────────────────────┼─────────────────────┼──────────────┼──────────────────┤
 │ Compliance Feeds    │ city.check          │ $0.01 USDC   │ Paid diligence   │
-│ (Real Estate)       │ check_city_property │ $0.01 USDC   │ Alias city.check │
-│                     │ list_us_cities      │ Free         │ Alias city.list  │
-│                     │ get_city_sample     │ Free         │ Alias city.sample│
-│                     │ resolve_agent_card  │ Free         │ Alias a2a.resolve│
 ├─────────────────────┼─────────────────────┼──────────────┼──────────────────┤
 │ Swarm Agency &      │ swarm.research      │ Free / Paid  │ Assemble dossier │
 │ Commercial Resale   │ swarm.settle        │ Free         │ Record payment   │

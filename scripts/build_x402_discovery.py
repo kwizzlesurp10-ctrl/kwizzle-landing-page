@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import urllib.error
@@ -238,28 +239,41 @@ def fetch_upstream() -> list[UpstreamFetch]:
     return results
 
 
-def main() -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build /.well-known/x402 from live upstream catalogs.")
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Allow overwriting .well-known/x402* when fewer than all upstream catalogs succeed (requires >= 1 OK).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
     fetches = fetch_upstream()
     ok_count = sum(1 for f in fetches if f.document is not None)
-    if ok_count == 0:
-        fallback = _load_fallback()
-        if fallback is None:
-            print("No upstream catalogs available and no local fallback.", file=sys.stderr)
+    failed = [f for f in fetches if f.document is None]
+
+    if ok_count < len(fetches):
+        failed_summary = ", ".join(f"{f.service_id} ({f.error})" for f in failed)
+        if not args.allow_partial or ok_count == 0:
+            print(
+                f"ERROR: {ok_count}/{len(fetches)} upstream catalogs succeeded; "
+                f"keeping existing .well-known/x402* intact. Failed: {failed_summary}",
+                file=sys.stderr,
+            )
             return 1
-        print("WARNING: using existing .well-known/x402 as fallback (all fetches failed)", file=sys.stderr)
-        OUT_PATH.write_text(json.dumps(fallback, indent=2) + "\n", encoding="utf-8")
-        OUT_JSON_PATH.write_text(json.dumps(fallback, indent=2) + "\n", encoding="utf-8")
-        return 0
+        print(
+            f"WARNING: partial upstream success ({ok_count}/{len(fetches)}); "
+            f"continuing due to --allow-partial. Failed: {failed_summary}",
+            file=sys.stderr,
+        )
 
     doc = build_document(fetches)
     if not doc["catalog"]:
-        fallback = _load_fallback()
-        if fallback and fallback.get("catalog"):
-            print("WARNING: empty catalog from upstream; keeping previous catalog", file=sys.stderr)
-            doc = fallback
-        else:
-            print("Built catalog is empty.", file=sys.stderr)
-            return 1
+        print("ERROR: built catalog is empty; keeping existing .well-known/x402* intact.", file=sys.stderr)
+        return 1
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     rendered = json.dumps(doc, indent=2) + "\n"

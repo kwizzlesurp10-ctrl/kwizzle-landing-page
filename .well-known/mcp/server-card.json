@@ -907,7 +907,7 @@
       "inputSchema": {
         "properties": {
           "city_code": {
-            "description": "City code from city.list. Examples: 'mn', 'sea', 'nyc', 'chi'.",
+            "description": "City code from city.list (or 'test' for sandbox). Examples: 'mn', 'sea', 'nyc', 'chi', 'test'.",
             "title": "City Code",
             "type": "string"
           },

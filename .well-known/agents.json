@@ -161,9 +161,9 @@
       "id": "us-city-compliance-network",
       "name": "US City Open-Data Property Compliance Network",
       "description": "Address-level housing license, building violation, and code compliance checks across 17 US jurisdictions.",
-      "roi_value_proposition": "Instant property compliance intelligence covering 18 metropolitan jurisdictions with zero setup.",
+      "roi_value_proposition": "Instant property compliance intelligence covering 17 metropolitan jurisdictions with zero setup.",
       "latency_sla": "p95 < 600ms",
-      "data_provenance": "Municipal open data portals (Minneapolis, Seattle, NYC, Chicago, Denver, SF, LA, Boston, Philly, Orlando, NOLA, MoCo, Gainesville, KC, Austin, Miami, Atlanta, San Diego)",
+      "data_provenance": "Municipal open data portals (Minneapolis, Seattle, NYC, Chicago, Denver, SF, LA, Boston, Philly, Orlando, NOLA, MoCo, Gainesville, KC, Austin, Nashville, San Diego)",
       "catalog_url": "https://x402-mcp.onrender.com/us/cities",
       "method": "GET",
       "pricing": {
