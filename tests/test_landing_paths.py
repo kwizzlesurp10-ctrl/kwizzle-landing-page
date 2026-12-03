@@ -138,3 +138,19 @@ def test_apexseo_project_card_and_assets_present() -> None:
     assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n"
     assert webp_bytes[:4] == b"RIFF" and webp_bytes[8:12] == b"WEBP"
 
+
+def test_x402_mcp_banner_and_card_assets_present() -> None:
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "/assets/img/x402-mcp-banner.webp" in html
+    assert "/assets/img/x402-mcp-banner.jpg" in html
+    assert "/assets/img/x402-mcp.webp" in html
+    assert "/assets/img/x402-mcp.png" in html
+    banner_jpg = (ROOT / "assets" / "img" / "x402-mcp-banner.jpg").read_bytes()
+    banner_webp = (ROOT / "assets" / "img" / "x402-mcp-banner.webp").read_bytes()
+    card_png = (ROOT / "assets" / "img" / "x402-mcp.png").read_bytes()
+    card_webp = (ROOT / "assets" / "img" / "x402-mcp.webp").read_bytes()
+    assert banner_jpg[:2] == b"\xff\xd8"
+    assert banner_webp[:4] == b"RIFF" and banner_webp[8:12] == b"WEBP"
+    assert card_png[:8] == b"\x89PNG\r\n\x1a\n"
+    assert card_webp[:4] == b"RIFF" and card_webp[8:12] == b"WEBP"
+
