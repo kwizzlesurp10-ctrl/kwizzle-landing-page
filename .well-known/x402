@@ -61,7 +61,7 @@
       "paid_resource_count": 1
     }
   ],
-  "generated_at": "2026-12-03T08:29:53Z",
+  "generated_at": "2026-12-03T22:43:11Z",
   "resources": [
     "https://alpha-sentinel-mcp.vercel.app/tools/aggregate_sentiment",
     "https://alpha-sentinel-mcp.vercel.app/tools/analyze_volatility",
@@ -322,13 +322,13 @@
       "source_service": "x402-mcp",
       "source_discovery": "https://x402-mcp.onrender.com/.well-known/x402",
       "price": "$0.01",
-      "description": "Is this Minneapolis MN rental licensed and code-compliant? GET ?address= (1-120 chars) \u2192 compliance_verdict enum licensed_clean|licensed_with_violations|unlicensed|condemned_or_boarded plus license/violation/condemned fields from city open data. Free sample: https://x402-mcp.onrender.com/mn/property-check/sample.",
+      "description": "Is this Minneapolis MN rental licensed and code-compliant? GET ?address= (1-120 chars) \u2192 compliance_verdict enum licensed_clean|licensed_with_violations|unlicensed|condemned_or_boarded plus license/violation/condemned fields from city open data. USPS street abbreviations (Avenue\u2192AVE, North\u2192N) are normalized; match.mode is exact|prefix|none and match.ambiguous means multiple parcels matched. violation_cases.open is open cases (abated is closed history); total includes closed history. Free sample (1700 Penn Ave N only): https://x402-mcp.onrender.com/mn/property-check/sample.",
       "params": {
         "address": "street address string, 1-120 chars (required)"
       }
     },
     {
-      "name": "Base Network Pulse @ block 65480950",
+      "name": "Base Network Pulse @ block 65732809",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
@@ -904,13 +904,13 @@
       "source_service": "x402-mcp",
       "source_discovery": "https://x402-mcp.onrender.com/.well-known/x402",
       "price": "$0.01",
-      "description": "Is this Minneapolis MN rental licensed and code-compliant? GET ?address= (1-120 chars) \u2192 compliance_verdict enum licensed_clean|licensed_with_violations|unlicensed|condemned_or_boarded plus license/violation/condemned fields from city open data. Free sample: https://x402-mcp.onrender.com/mn/property-check/sample.",
+      "description": "Is this Minneapolis MN rental licensed and code-compliant? GET ?address= (1-120 chars) \u2192 compliance_verdict enum licensed_clean|licensed_with_violations|unlicensed|condemned_or_boarded plus license/violation/condemned fields from city open data. USPS street abbreviations (Avenue\u2192AVE, North\u2192N) are normalized; match.mode is exact|prefix|none and match.ambiguous means multiple parcels matched. violation_cases.open is open cases (abated is closed history); total includes closed history. Free sample (1700 Penn Ave N only): https://x402-mcp.onrender.com/mn/property-check/sample.",
       "params": {
         "address": "street address string, 1-120 chars (required)"
       }
     },
     {
-      "name": "Base Network Pulse @ block 65480950",
+      "name": "Base Network Pulse @ block 65732809",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
