@@ -30,6 +30,7 @@ UPSTREAM_WELL_KNOWN: tuple[tuple[str, str], ...] = (
     ("x402-crediting-swarm", "https://x402-crediting-swarm.vercel.app/.well-known/x402"),
     ("apexseo-geo-mcp", "https://apexseo-geo-mcp.vercel.app/.well-known/x402"),
     ("civicpulse-402", "https://civicpulse.kwizzlesurp.com/openapi.json"),
+    ("aileadz", "https://aileadz.vercel.app/.well-known/x402"),
 )
 
 

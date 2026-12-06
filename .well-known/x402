@@ -75,10 +75,24 @@
       "upstream_service": "CivicPulse 402 Municipal Compliance Gateway",
       "base_url": "https://civicpulse.kwizzlesurp.com",
       "paid_resource_count": 2
+    },
+    {
+      "id": "aileadz",
+      "discovery_url": "https://aileadz.vercel.app/.well-known/x402",
+      "ok": true,
+      "upstream_service": "aileadz",
+      "base_url": "https://aileadz.vercel.app",
+      "paid_resource_count": 12
     }
   ],
-  "generated_at": "2026-12-06T10:43:25Z",
+  "generated_at": "2026-12-06T13:21:03Z",
   "resources": [
+    "https://aileadz.vercel.app/api/x402/benchmark-yield",
+    "https://aileadz.vercel.app/api/x402/geo-lead-audit",
+    "https://aileadz.vercel.app/api/x402/lead-score",
+    "https://aileadz.vercel.app/api/x402/market-lead-signal",
+    "https://aileadz.vercel.app/api/x402/property-lead-brief",
+    "https://aileadz.vercel.app/api/x402/task-quote",
     "https://alpha-sentinel-mcp.vercel.app/tools/aggregate_sentiment",
     "https://alpha-sentinel-mcp.vercel.app/tools/analyze_volatility",
     "https://alpha-sentinel-mcp.vercel.app/tools/calculate_risk_score",
@@ -129,6 +143,120 @@
     "https://oracle.kwizzlesurp.com/api/consult/oracle_review_mcp"
   ],
   "resource_details": [
+    {
+      "name": "benchmark-yield",
+      "url": "https://aileadz.vercel.app/api/x402/benchmark-yield",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.05",
+      "price_usdc": 0.05,
+      "amount": "50000",
+      "atomic_amount": "50000",
+      "description": "Quantitative yield and survival analytics from the 9-agent LiveBench dataset and $57,078.70 GDPVal task pool (balance, income, token cost, profit margin, $/hr, quality score, untapped occupation yield).",
+      "tags": [
+        "aileadz",
+        "benchmarks",
+        "yield",
+        "x402"
+      ]
+    },
+    {
+      "name": "geo-lead-audit",
+      "url": "https://aileadz.vercel.app/api/x402/geo-lead-audit",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.04",
+      "price_usdc": 0.04,
+      "amount": "40000",
+      "atomic_amount": "40000",
+      "description": "AI-search/GEO and vendor trust lead audit composed with apexseo-geo-mcp, x402-crediting-swarm, and x402orcle.",
+      "tags": [
+        "aileadz",
+        "geo",
+        "trust",
+        "x402"
+      ]
+    },
+    {
+      "name": "lead-score",
+      "url": "https://aileadz.vercel.app/api/x402/lead-score",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.02",
+      "price_usdc": 0.02,
+      "amount": "20000",
+      "atomic_amount": "20000",
+      "description": "Scores a B2B, property, or Web3 lead against 44 BLS wage & GDPVal tiers: ICP score (0-100), priority (A|B|C), estimated automation labor value ($/hr), ROI projection, and recommended upstream x402 enrichment plan.",
+      "tags": [
+        "aileadz",
+        "lead-scoring",
+        "bls",
+        "x402"
+      ]
+    },
+    {
+      "name": "market-lead-signal",
+      "url": "https://aileadz.vercel.app/api/x402/market-lead-signal",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.03",
+      "price_usdc": 0.03,
+      "amount": "30000",
+      "atomic_amount": "30000",
+      "description": "Crypto and tokenized-equity treasury & Base execution lead signal composed with alpha-sentinel and x402-mcp using micro-USD floor BPS math.",
+      "tags": [
+        "aileadz",
+        "market",
+        "base",
+        "x402"
+      ]
+    },
+    {
+      "name": "property-lead-brief",
+      "url": "https://aileadz.vercel.app/api/x402/property-lead-brief",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.03",
+      "price_usdc": 0.03,
+      "amount": "30000",
+      "atomic_amount": "30000",
+      "description": "Property and real-estate lead valuation ($39.77/hr BLS tier) composed with x402-mcp multi-city property checks and civicpulse-402 municipal compliance.",
+      "tags": [
+        "aileadz",
+        "property",
+        "compliance",
+        "x402"
+      ]
+    },
+    {
+      "name": "task-quote",
+      "url": "https://aileadz.vercel.app/api/x402/task-quote",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.01",
+      "price_usdc": 0.01,
+      "amount": "10000",
+      "atomic_amount": "10000",
+      "description": "Deterministic TaskClassifier valuation matching any task or lead brief to the best-fit GDPVal occupation, BLS hourly wage, estimated hours (0.25-40), gross task value ($), suggested x402 SKU price, and projected net margin vs LiveBench agents.",
+      "tags": [
+        "aileadz",
+        "valuation",
+        "gdpval",
+        "x402"
+      ]
+    },
     {
       "name": "aggregate_sentiment",
       "url": "https://alpha-sentinel-mcp.vercel.app/tools/aggregate_sentiment",
@@ -418,7 +546,7 @@
       }
     },
     {
-      "name": "Base Network Pulse @ block 66815074",
+      "name": "Base Network Pulse @ block 66860144",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
@@ -780,6 +908,120 @@
   ],
   "catalog": [
     {
+      "name": "benchmark-yield",
+      "url": "https://aileadz.vercel.app/api/x402/benchmark-yield",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.05",
+      "price_usdc": 0.05,
+      "amount": "50000",
+      "atomic_amount": "50000",
+      "description": "Quantitative yield and survival analytics from the 9-agent LiveBench dataset and $57,078.70 GDPVal task pool (balance, income, token cost, profit margin, $/hr, quality score, untapped occupation yield).",
+      "tags": [
+        "aileadz",
+        "benchmarks",
+        "yield",
+        "x402"
+      ]
+    },
+    {
+      "name": "geo-lead-audit",
+      "url": "https://aileadz.vercel.app/api/x402/geo-lead-audit",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.04",
+      "price_usdc": 0.04,
+      "amount": "40000",
+      "atomic_amount": "40000",
+      "description": "AI-search/GEO and vendor trust lead audit composed with apexseo-geo-mcp, x402-crediting-swarm, and x402orcle.",
+      "tags": [
+        "aileadz",
+        "geo",
+        "trust",
+        "x402"
+      ]
+    },
+    {
+      "name": "lead-score",
+      "url": "https://aileadz.vercel.app/api/x402/lead-score",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.02",
+      "price_usdc": 0.02,
+      "amount": "20000",
+      "atomic_amount": "20000",
+      "description": "Scores a B2B, property, or Web3 lead against 44 BLS wage & GDPVal tiers: ICP score (0-100), priority (A|B|C), estimated automation labor value ($/hr), ROI projection, and recommended upstream x402 enrichment plan.",
+      "tags": [
+        "aileadz",
+        "lead-scoring",
+        "bls",
+        "x402"
+      ]
+    },
+    {
+      "name": "market-lead-signal",
+      "url": "https://aileadz.vercel.app/api/x402/market-lead-signal",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.03",
+      "price_usdc": 0.03,
+      "amount": "30000",
+      "atomic_amount": "30000",
+      "description": "Crypto and tokenized-equity treasury & Base execution lead signal composed with alpha-sentinel and x402-mcp using micro-USD floor BPS math.",
+      "tags": [
+        "aileadz",
+        "market",
+        "base",
+        "x402"
+      ]
+    },
+    {
+      "name": "property-lead-brief",
+      "url": "https://aileadz.vercel.app/api/x402/property-lead-brief",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.03",
+      "price_usdc": 0.03,
+      "amount": "30000",
+      "atomic_amount": "30000",
+      "description": "Property and real-estate lead valuation ($39.77/hr BLS tier) composed with x402-mcp multi-city property checks and civicpulse-402 municipal compliance.",
+      "tags": [
+        "aileadz",
+        "property",
+        "compliance",
+        "x402"
+      ]
+    },
+    {
+      "name": "task-quote",
+      "url": "https://aileadz.vercel.app/api/x402/task-quote",
+      "method": "POST",
+      "network": "eip155:8453",
+      "source_service": "aileadz",
+      "source_discovery": "https://aileadz.vercel.app/.well-known/x402",
+      "price": "$0.01",
+      "price_usdc": 0.01,
+      "amount": "10000",
+      "atomic_amount": "10000",
+      "description": "Deterministic TaskClassifier valuation matching any task or lead brief to the best-fit GDPVal occupation, BLS hourly wage, estimated hours (0.25-40), gross task value ($), suggested x402 SKU price, and projected net margin vs LiveBench agents.",
+      "tags": [
+        "aileadz",
+        "valuation",
+        "gdpval",
+        "x402"
+      ]
+    },
+    {
       "name": "aggregate_sentiment",
       "url": "https://alpha-sentinel-mcp.vercel.app/tools/aggregate_sentiment",
       "method": "POST",
@@ -1068,7 +1310,7 @@
       }
     },
     {
-      "name": "Base Network Pulse @ block 66815074",
+      "name": "Base Network Pulse @ block 66860144",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
