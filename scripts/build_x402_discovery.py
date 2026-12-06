@@ -28,6 +28,8 @@ UPSTREAM_WELL_KNOWN: tuple[tuple[str, str], ...] = (
     ("alpha-sentinel", "https://alpha-sentinel-mcp.vercel.app/.well-known/x402"),
     ("x402orcle", "https://x402orcle.vercel.app/.well-known/x402"),
     ("x402-crediting-swarm", "https://x402-crediting-swarm.vercel.app/.well-known/x402"),
+    ("apexseo-geo-mcp", "https://apexseo-geo-mcp.vercel.app/.well-known/x402"),
+    ("civicpulse-402", "https://civicpulse.kwizzlesurp.com/openapi.json"),
 )
 
 
@@ -129,9 +131,94 @@ def _details_from_bazaar_items(doc: dict[str, Any], source: str, source_url: str
     return out
 
 
+def _details_from_resource_objects(doc: dict[str, Any], source: str, source_url: str) -> list[dict[str, Any]]:
+    resources = doc.get("resources")
+    if not isinstance(resources, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for item in resources:
+        if not isinstance(item, dict):
+            continue
+        price = item.get("priceUsd") or item.get("price")
+        atomic = str(item.get("amountAtomic") or item.get("amount") or "")
+        if not price or str(price).lower() == "free" or atomic == "0":
+            continue
+        url = item.get("url") or item.get("resource")
+        if not url:
+            continue
+        out.append(
+            _normalize_detail(
+                {
+                    "name": item.get("name") or url.rsplit("/", 1)[-1],
+                    "url": url,
+                    "method": (item.get("method") or "POST").upper(),
+                    "price": price,
+                    "atomic_amount": atomic or None,
+                    "network": item.get("network") or NETWORK,
+                    "description": item.get("description"),
+                },
+                source,
+                source_url,
+            )
+        )
+    return out
+
+
+def _details_from_openapi(doc: dict[str, Any], source: str, source_url: str) -> list[dict[str, Any]]:
+    paths = doc.get("paths")
+    if not isinstance(paths, dict):
+        return []
+    servers = doc.get("servers") or []
+    base = (servers[0].get("url") if servers and isinstance(servers[0], dict) else "") or source_url.rsplit("/", 1)[0]
+    base = base.rstrip("/")
+    out: list[dict[str, Any]] = []
+    for path, methods in paths.items():
+        if not isinstance(methods, dict):
+            continue
+        for method, op in methods.items():
+            if not isinstance(op, dict) or "x-payment-info" not in op:
+                continue
+            pay = op["x-payment-info"]
+            if not isinstance(pay, dict):
+                continue
+            raw_price = pay.get("price")
+            if isinstance(raw_price, dict):
+                amt_str = str(raw_price.get("amount") or "")
+                price_str = f"${amt_str}" if amt_str and not amt_str.startswith("$") else amt_str
+            else:
+                price_str = str(raw_price or "")
+            if not price_str or price_str.lower() == "free":
+                continue
+            try:
+                price_usd = float(price_str.lstrip("$"))
+                atomic = str(int(round(price_usd * 1_000_000)))
+            except ValueError:
+                price_usd = None
+                atomic = None
+            out.append(
+                _normalize_detail(
+                    {
+                        "name": op.get("operationId") or op.get("summary") or path.rsplit("/", 1)[-1],
+                        "url": f"{base}{path}",
+                        "method": method.upper(),
+                        "price": price_str,
+                        "price_usd": price_usd,
+                        "atomic_amount": atomic,
+                        "network": pay.get("network") or NETWORK,
+                        "description": op.get("description") or op.get("summary"),
+                    },
+                    source,
+                    source_url,
+                )
+            )
+    return out
+
+
 def _collect_paid_details(doc: dict[str, Any], source: str, source_url: str) -> list[dict[str, Any]]:
     if "items" in doc and "resource_details" not in doc:
         return _details_from_bazaar_items(doc, source, source_url)
+    if "openapi" in doc and "paths" in doc and "resource_details" not in doc:
+        return _details_from_openapi(doc, source, source_url)
 
     details: list[dict[str, Any]] = []
     for key in ("resource_details", "catalog"):
@@ -147,6 +234,8 @@ def _collect_paid_details(doc: dict[str, Any], source: str, source_url: str) -> 
                 details.append(_normalize_detail(entry, source, source_url))
             except ValueError:
                 continue
+    if not details and isinstance(doc.get("resources"), list):
+        details = _details_from_resource_objects(doc, source, source_url)
     return details
 
 
@@ -185,8 +274,18 @@ def build_document(fetches: list[UpstreamFetch]) -> dict[str, Any]:
         if fetch.error:
             meta["error"] = fetch.error
         if fetch.document:
-            meta["upstream_service"] = fetch.document.get("service") or fetch.document.get("name")
-            meta["base_url"] = fetch.document.get("base_url")
+            svc = fetch.document.get("service")
+            if isinstance(svc, dict):
+                meta["upstream_service"] = svc.get("id") or svc.get("name")
+                meta["base_url"] = svc.get("homepage") or fetch.document.get("base_url")
+            elif "openapi" in fetch.document:
+                info = fetch.document.get("info") or {}
+                servers = fetch.document.get("servers") or []
+                meta["upstream_service"] = info.get("title") or fetch.service_id
+                meta["base_url"] = servers[0].get("url") if servers and isinstance(servers[0], dict) else None
+            else:
+                meta["upstream_service"] = svc or fetch.document.get("name")
+                meta["base_url"] = fetch.document.get("base_url")
             paid = _collect_paid_details(fetch.document, fetch.service_id, fetch.url)
             meta["paid_resource_count"] = len(paid)
             all_details.extend(paid)
