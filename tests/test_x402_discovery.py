@@ -134,8 +134,9 @@ def test_dockerfile_installs_nginx_snippets_and_validates_config() -> None:
 def test_render_routes_redirect_get_safe_discovery_only() -> None:
     yaml = (ROOT / "render.yaml").read_text(encoding="utf-8")
     assert "destination: /index.html" not in yaml
-    assert "source: /.well-known/x402" not in yaml, "aggregated x402 is served from the Docker image"
-    assert re.search(r"source: /health\b", yaml)
+    assert "runtime: docker" in yaml
+    assert "healthCheckPath: /health" in yaml
+    assert "\n    routes:" not in yaml, "Render Blueprints reject `routes:` on Docker web services"
     assert "source: /mcp/" not in yaml, "POST MCP must use nginx proxy, not edge redirect"
 
 

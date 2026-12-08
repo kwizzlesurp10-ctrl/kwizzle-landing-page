@@ -42,10 +42,13 @@ def test_status_widget_reads_health_not_schema() -> None:
 def test_render_routes_keep_mcp_handoffs() -> None:
     yaml = (ROOT / "render.yaml").read_text(encoding="utf-8")
     assert "destination: /index.html" not in yaml
+    assert "name: kwizzle-landing-docker" in yaml
     assert "runtime: docker" in yaml
-    assert "x402-mcp.onrender.com/.well-known/mcp" in yaml
-    assert "source: /.well-known/x402" not in yaml
-    assert "x402-mcp.onrender.com/us/cities" in yaml
+    assert "healthCheckPath: /health" in yaml
+    assert "\n    routes:" not in yaml
+    proxy = (ROOT / "nginx-x402-proxy.conf").read_text(encoding="utf-8")
+    assert "https://x402-mcp.onrender.com/.well-known/mcp" in proxy
+    assert "https://x402-mcp.onrender.com;" in proxy
 
 
 def test_packs_gallery_page_exists() -> None:
