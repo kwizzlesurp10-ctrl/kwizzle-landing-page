@@ -56,8 +56,8 @@
       "id": "x402-crediting-swarm",
       "discovery_url": "https://x402-crediting-swarm.vercel.app/.well-known/x402",
       "ok": true,
-      "upstream_service": null,
-      "base_url": null,
+      "upstream_service": "x402-crediting-swarm",
+      "base_url": "https://x402-crediting-swarm.vercel.app",
       "paid_resource_count": 1
     },
     {
@@ -85,7 +85,7 @@
       "paid_resource_count": 12
     }
   ],
-  "generated_at": "2026-12-06T13:21:03Z",
+  "generated_at": "2026-12-08T03:02:22Z",
   "resources": [
     "https://aileadz.vercel.app/api/x402/benchmark-yield",
     "https://aileadz.vercel.app/api/x402/geo-lead-audit",
@@ -546,7 +546,7 @@
       }
     },
     {
-      "name": "Base Network Pulse @ block 66860144",
+      "name": "Base Network Pulse @ block 67540652",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
@@ -1310,7 +1310,7 @@
       }
     },
     {
-      "name": "Base Network Pulse @ block 66860144",
+      "name": "Base Network Pulse @ block 67540652",
       "url": "https://x402-mcp.onrender.com/swarm/products/d22bbf5f3c4b4666a6f80980c7bc7c50/purchase",
       "method": "GET",
       "network": "eip155:8453",
