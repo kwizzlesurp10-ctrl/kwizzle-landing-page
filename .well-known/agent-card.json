@@ -1,46 +1,39 @@
 {
   "$schema": "https://raw.githubusercontent.com/google-agentic-commerce/a2a-specs/main/schemas/agent-card-v1.json",
-  "data": {
-    "agent_id": "b3ee3055-50d8-4ba7-b3f9-93e6d2bd46be",
-    "card": {
-      "name": "Kwizzle US City Open-Data Compliance & Base Intelligence (x402)",
-      "description": "Pay-per-call autonomous real estate compliance and Base L2 execution intelligence. Discovers 17 open-data jurisdictions via free catalog https://kwizzlesurp.com/us/cities; returns address-level rental/license/violation reports at $0.01 USDC on Base (eip155:8453) using HTTP 402 micropayments (x402 v2). Zero signup, non-custodial, gasless buyer settlement. Free shape previews at /us/{city_code}/property-check/sample and /pulse.",
-      "version": "1.0.0",
-      "protocolVersion": "1.0.0",
+  "id": "b3ee3055-50d8-4ba7-b3f9-93e6d2bd46be",
+  "name": "Kwizzle US City Open-Data Compliance & Base Intelligence (x402)",
+  "description": "Pay-per-call autonomous real estate compliance and Base L2 execution intelligence. Discovers 17 open-data jurisdictions via free catalog https://kwizzlesurp.com/us/cities; returns address-level rental/license/violation reports at $0.01 USDC on Base (eip155:8453) using HTTP 402 micropayments (x402 v2). Zero signup, non-custodial, gasless buyer settlement. Free shape previews at /us/{city_code}/property-check/sample and /pulse.",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "url": "https://kwizzlesurp.com/a2a",
+  "preferredTransport": "JSONRPC",
+  "additionalInterfaces": [
+    {
       "url": "https://kwizzlesurp.com/a2a",
-      "preferredTransport": "JSONRPC",
-      "additionalInterfaces": [
-        {
-          "url": "https://kwizzlesurp.com/a2a",
-          "transport": "JSONRPC"
-        },
-        {
-          "url": "https://kwizzlesurp.com/mcp/mcp",
-          "transport": "streamable-http"
-        }
-      ],
-      "provider": {
-        "organization": "SEVTECH",
-        "url": "https://kwizzlesurp.com",
-        "repository": "https://github.com/kwizzlesurp10-ctrl/x402-mcp",
-        "contact": "kwizzlesurp10@gmail.com",
-        "email": "kwizzlesurp10@gmail.com",
-        "mailrail": "agents@x402.org",
-        "receiveAddress": "0x0d25A44f74868eCE53B305C97139CF4B62963410"
-      },
-      "documentationUrl": "https://kwizzlesurp.com/llms.txt",
-      "supportedInterfaces": [
-        {
-          "url": "https://kwizzlesurp.com/a2a",
-          "protocolBinding": "JSONRPC",
-          "protocolVersion": "1.0"
-        },
-        {
-          "url": "https://kwizzlesurp.com/mcp/mcp",
-          "protocolBinding": "streamable-http",
-          "protocolVersion": "2024-11-05"
-        }
-      ],
+      "transport": "JSONRPC"
+    },
+    {
+      "url": "https://kwizzlesurp.com/mcp/mcp",
+      "transport": "streamable-http"
+    }
+  ],
+  "provider": {
+    "organization": "SEVTECH",
+    "url": "https://kwizzlesurp.com",
+    "repository": "https://github.com/kwizzlesurp10-ctrl/x402-mcp",
+    "contact": "kwizzlesurp10@gmail.com",
+    "email": "kwizzlesurp10@gmail.com",
+    "mailrail": "agents@x402.org",
+    "receiveAddress": "0x0d25A44f74868eCE53B305C97139CF4B62963410"
+  },
+  "documentationUrl": "https://kwizzlesurp.com/llms.txt",
+  "supportedInterfaces": [
+    {
+      "url": "https://kwizzlesurp.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3"
+    }
+  ],
       "links": {
         "a2a": "https://kwizzlesurp.com/a2a",
         "x402": "https://kwizzlesurp.com/.well-known/x402",
@@ -419,6 +412,4 @@
           }
         }
       ]
-    }
-  }
 }

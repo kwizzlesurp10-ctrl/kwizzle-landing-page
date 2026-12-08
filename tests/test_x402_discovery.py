@@ -89,6 +89,8 @@ def test_nginx_proxies_paid_and_discovery_paths() -> None:
     for fragment in (
         "/openapi.json",
         "/.well-known/mcp",
+        "location = /mcp",
+        "location = /a2a",
         "/mcp/",
         "/us/",
         "/mn/",
@@ -203,3 +205,14 @@ def test_static_discovery_json_artifacts_are_valid() -> None:
     server_doc = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert "x402" not in server_doc, "x402 must live under _meta for Official MCP Registry compliance"
     assert server_doc["_meta"]["io.modelcontextprotocol.registry/publisher-provided"]["x402"]["payTo"] == ACTIVE_PAYTO
+
+    agent_card = json.loads((ROOT / ".well-known/agent-card.json").read_text(encoding="utf-8"))
+    assert agent_card["protocolVersion"] == "0.3.0"
+    assert agent_card["url"] == "https://kwizzlesurp.com/a2a"
+    assert agent_card["supportedInterfaces"] == [
+        {
+            "url": "https://kwizzlesurp.com/a2a",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "0.3",
+        }
+    ]
