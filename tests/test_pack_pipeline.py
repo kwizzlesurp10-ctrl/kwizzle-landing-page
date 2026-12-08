@@ -76,3 +76,17 @@ def test_mcp_tools_list() -> None:
     assert response.status_code == 200
     tools = response.json()["result"]["tools"]
     assert tools[0]["name"] == "package_prompt_pack"
+
+
+def test_api_sample_pack_and_dockerfile_copy() -> None:
+    from fastapi.testclient import TestClient
+
+    from api.main import app
+
+    client = TestClient(app)
+    response = client.get("/api/packs/sample")
+    assert response.status_code == 200
+    assert response.json()["slug"] == "listing-description-architect"
+
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert "COPY sample-packs/ ./sample-packs/" in dockerfile
